@@ -41,17 +41,6 @@ pip install ttak-pul
 
 ## 3. Quick start
 
-(아래는 미리 적은 내용입니다. 아직 구현되어 있지 않습니다.)
-
-지금 설치한 버전(0.1.0)에서 바로 실행해 볼 수 있는 예제입니다.
-
-```python
-from ttak_pul import grayscale, mean_brightness
-
-grayscale("notice-01.png", "notice-01-gray.png")   # 흑백 사본 저장
-print(mean_brightness("notice-01.png"))            # 평균 밝기 (0.0 ~ 255.0)
-```
-
 스크린샷 이어 붙이기 기능은 구현 중입니다. 완성되면 아래와 같이 사용할 예정입니다. (함수 이름과 인자는 바뀔 수 있습니다.)
 
 ```python

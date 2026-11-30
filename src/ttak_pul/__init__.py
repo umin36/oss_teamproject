@@ -1,4 +1,1 @@
-"""ossimg: small image preprocessing helpers for the team project."""
-from .core import crop, grayscale, resize, mean_brightness
-
-__all__ = ["resize", "crop", "grayscale", "mean_brightness"]
+"""ttak-pul: 세로로 스크롤하며 찍은 스크린샷을 긴 이미지 한 장으로 이어 붙입니다."""
