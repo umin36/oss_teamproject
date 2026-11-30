@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import dataclass
 
+import numpy as np
 from PIL import Image
 
 
@@ -37,4 +38,26 @@ def detect_fixed_regions(images: Sequence[Image.Image]) -> FixedRegions:
         >>> detect_fixed_regions(images)
         FixedRegions(top=120, bottom=0)
     """
-    raise NotImplementedError
+    # 행 비교 기준. 압축이나 렌더링 때문에 생기는 작은 차이(0~255 중 3 이하)는 같은 것으로 봅니다.
+    tolerance = 3.0
+    arrays = [np.asarray(image.convert("RGB"), dtype=np.int16) for image in images]
+    min_height = min(array.shape[0] for array in arrays)
+
+    # 상단은 위쪽 끝을, 하단은 아래쪽 끝을 맞춰 가장 짧은 이미지 높이까지만 비교합니다.
+    # 하단은 이미지를 위아래로 뒤집어 상단과 같은 방법으로 셉니다.
+    counts = []
+    for aligned in ([a[:min_height] for a in arrays], [a[::-1][:min_height] for a in arrays]):
+        # aligned[i][y]는 i번째 이미지의 y번째 행입니다. 첫 이미지와의 평균 차이를 잽니다.
+        diffs = [np.abs(a - aligned[0]).mean(axis=(1, 2)) for a in aligned[1:]]
+        is_fixed = np.max(diffs, axis=0) <= tolerance
+        # 맨 끝부터 이어지는 고정 행의 수. 처음으로 다른 행이 나오는 위치입니다.
+        count = min_height if is_fixed.all() else int(np.argmin(is_fixed))
+        # 고정 행이 모두 한 가지 색(빈 여백)이면 메뉴가 아니라 본문 여백으로 봅니다.
+        rows = aligned[0][:count]
+        has_content = count > 0 and np.ptp(rows, axis=1).max() > tolerance
+        counts.append(count if has_content else 0)
+    top, bottom = counts
+    # 모든 행이 같으면(본문이 남지 않으면) 고정 영역을 구분할 수 없으므로 없는 것으로 봅니다.
+    if top + bottom >= min_height:
+        return FixedRegions()
+    return FixedRegions(top=top, bottom=bottom)
