@@ -9,6 +9,22 @@
 - 코드: `src/ttak_pul/` (설치 이름 `ttak-pul`, import 이름 `ttak_pul`)
 - 의존성: Python 3.10+, Pillow, NumPy. 새 의존성은 팀 합의 없이 추가하지 않습니다.
 
+## 역할과 담당 파일
+각자 주로 맡는 범위이며, 누구나 어떤 파일이든 PR을 올릴 수 있습니다. 자세한 내용은 [docs/roles.md](docs/roles.md)에 있습니다.
+작업 전에 `gh api user --jq .login`으로 현재 사용자를 확인합니다.
+
+| GitHub | 이름 | 주 담당 파일 |
+|---|---|---|
+| `umin36` | 최유민 (설계, 문서) | `src/ttak_pul/__init__.py`, 공통 데이터 형식, `README.md`, `docs/`, `mkdocs.yml`, `pyproject.toml` |
+| `saramimni` | 천지명 (테스트, 품질) | `tests/`, 테스트 이미지, `.github/workflows/` |
+| `rnjsalsdn2007` | 권민우 (구현) | `src/ttak_pul/validate.py`, `src/ttak_pul/stitch.py` |
+| `joyeonsu-p` | 조연수 (구현) | `src/ttak_pul/regions.py` |
+| `Sjlee-hash` | 이상진 (구현) | `src/ttak_pul/overlap.py` |
+
+- 다른 사람의 주 담당 파일을 고치면 PR 본문에 적고 그 담당자에게 알립니다. 같은 파일을 동시에 고쳐 충돌이 나지 않게 하기 위해서입니다.
+- 테스트를 고치면 천지명에게, 문서를 고치면 최유민에게 알립니다.
+- 구현 PR은 주로 최유민과 천지명이 리뷰하며, 다른 팀원도 자율적으로 리뷰에 참여할 수 있습니다.
+
 ## 개발 환경
 ```bash
 python -m venv .venv
@@ -29,7 +45,7 @@ mkdocs serve                      # 문서 미리보기
 
 ## Pull request
 - `.github/PULL_REQUEST_TEMPLATE.md`의 모든 항목(What, Why, How I tested, AI use, Checklist)을 채웁니다.
-- 관련 이슈를 반드시 `Issue #N`으로 표기합니다. 이슈를 닫는 PR이면 `Closes #N`을 쓰고 README와 docstring을 업데이트합니다.
+- 관련 이슈를 반드시 `Issue #N`으로 표기합니다. 이슈를 닫는 PR이면 `Closes #N`을 씁니다. README나 docstring 수정이 필요하면 직접 고치거나, 다른 사람이 별도 PR로 고칠 수 있도록 PR 본문에 남깁니다.
 - 크기: diff 100줄 이하, 함수나 클래스는 최대 1개만 추가합니다. 초기 설정처럼 팀이 합의한 경우만 예외입니다.
 - `## AI use`에는 사용한 도구, 대상 파일과 함수, 사용 방식(generated / completed / refactored / explained / reviewed)을 적습니다.
 - PR을 올린 뒤 단톡방에 알리는 것은 사람이 합니다. 에이전트는 작성자에게 알림을 잊지 않도록 안내합니다.

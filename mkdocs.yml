@@ -6,6 +6,7 @@ nav:
   - Home: index.md
   - Proposal: proposal.md
   - Team rules: team-rules.md
+  - Roles: roles.md
   - API: api.md
 plugins:
   - search
