@@ -64,6 +64,7 @@ def assess_overlap(
     가장 높은 후보의 점수가 `min_score` 이상이고, 두 번째 후보보다 `min_gap` 이상 높으면 확정합니다.
     후보가 없거나, 점수가 낮거나, 여러 후보의 점수가 비슷하면 확정하지 않고 이유를 남깁니다.
     후보의 순서는 상관없고, 기준값과 같은 점수나 점수 차는 부동소수점 오차를 감안해 통과로 봅니다.
+    점수가 NaN인 후보는 무시합니다.
 
     Args:
         candidates: `find_overlap_candidates()`가 돌려준 후보 목록.
@@ -77,10 +78,12 @@ def assess_overlap(
         >>> assess_overlap([OverlapCandidate(height=300, score=0.99)])
         OverlapDecision(height=300, reason=None)
     """
-    if not candidates:
+    # 점수가 NaN인 후보는 비교할 수 없으므로 제외합니다. 남기면 정렬 결과가 틀어져 NaN 후보를 확정할 수 있습니다.
+    valid = [c for c in candidates if not math.isnan(c.score)]
+    if not valid:
         return OverlapDecision(height=None, reason="겹침 후보가 없습니다.")
 
-    ranked = sorted(candidates, key=lambda c: c.score, reverse=True)
+    ranked = sorted(valid, key=lambda c: c.score, reverse=True)
     best = ranked[0]
     if best.score < min_score and not math.isclose(best.score, min_score, abs_tol=1e-9):
         return OverlapDecision(
