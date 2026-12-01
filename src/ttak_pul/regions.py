@@ -52,9 +52,10 @@ def detect_fixed_regions(images: Sequence[Image.Image]) -> FixedRegions:
         is_fixed = np.max(diffs, axis=0) <= tolerance
         # 맨 끝부터 이어지는 고정 행의 수. 처음으로 다른 행이 나오는 위치입니다.
         count = min_height if is_fixed.all() else int(np.argmin(is_fixed))
-        # 고정 행이 모두 한 가지 색(빈 여백)이면 메뉴가 아니라 본문 여백으로 봅니다.
+        # 고정 영역 전체(가로와 세로 모두)가 한 가지 색(빈 여백)이면 메뉴가 아니라 본문 여백으로 봅니다.
+        # 단색 바 아래 구분선처럼 행마다 색이 다르면 고정 영역으로 셉니다.
         rows = aligned[0][:count]
-        has_content = count > 0 and np.ptp(rows, axis=1).max() > tolerance
+        has_content = count > 0 and np.ptp(rows, axis=(0, 1)).max() > tolerance
         counts.append(count if has_content else 0)
     top, bottom = counts
     # 모든 행이 같으면(본문이 남지 않으면) 고정 영역을 구분할 수 없으므로 없는 것으로 봅니다.
