@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from collections.abc import Sequence
 from dataclasses import dataclass
 
@@ -62,6 +63,7 @@ def assess_overlap(
 
     가장 높은 후보의 점수가 `min_score` 이상이고, 두 번째 후보보다 `min_gap` 이상 높으면 확정합니다.
     후보가 없거나, 점수가 낮거나, 여러 후보의 점수가 비슷하면 확정하지 않고 이유를 남깁니다.
+    후보의 순서는 상관없고, 기준값과 같은 점수나 점수 차는 부동소수점 오차를 감안해 통과로 봅니다.
 
     Args:
         candidates: `find_overlap_candidates()`가 돌려준 후보 목록.
@@ -75,4 +77,21 @@ def assess_overlap(
         >>> assess_overlap([OverlapCandidate(height=300, score=0.99)])
         OverlapDecision(height=300, reason=None)
     """
-    raise NotImplementedError
+    if not candidates:
+        return OverlapDecision(height=None, reason="겹침 후보가 없습니다.")
+
+    ranked = sorted(candidates, key=lambda c: c.score, reverse=True)
+    best = ranked[0]
+    if best.score < min_score and not math.isclose(best.score, min_score, abs_tol=1e-9):
+        return OverlapDecision(
+            height=None, reason=f"최고 점수 {best.score:.3f}가 기준 {min_score}보다 낮습니다."
+        )
+
+    if len(ranked) > 1:
+        gap = best.score - ranked[1].score
+        if gap < min_gap and not math.isclose(gap, min_gap, abs_tol=1e-9):
+            return OverlapDecision(
+                height=None, reason=f"1위와 2위 후보의 점수 차 {gap:.3f}가 기준 {min_gap}보다 작습니다."
+            )
+
+    return OverlapDecision(height=best.height)
