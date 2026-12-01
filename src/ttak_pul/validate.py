@@ -54,7 +54,7 @@ def validate_images(paths: Sequence[str | PathLike[str]]) -> list[Image.Image]:
                 images.append(image.copy())
         except FileNotFoundError:
             raise
-        except OSError as error:
+        except (OSError, Image.DecompressionBombError) as error:
             raise ValueError(f"{path}: 이미지를 열 수 없습니다: {error}") from error
 
     return images
