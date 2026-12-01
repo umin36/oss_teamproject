@@ -22,12 +22,39 @@ def validate_images(paths: Sequence[str | PathLike[str]]) -> list[Image.Image]:
 
     Raises:
         FileNotFoundError: 경로에 파일이 없는 경우.
-        ValueError: 이미지가 2장보다 적거나, PNG가 아니거나, 너비가 서로 다른 경우.
-            메시지에 문제가 된 파일과 이유를 담습니다.
+        ValueError: 이미지가 2장보다 적거나, 이미지 파일을 열 수 없거나, PNG가 아니거나,
+            너비가 서로 다른 경우. 메시지에 문제가 된 파일과 이유를 담습니다.
 
     Examples:
         >>> images = validate_images(["notice-01.png", "notice-02.png"])
         >>> len(images)
         2
     """
-    raise NotImplementedError
+    if len(paths) < 2:
+        raise ValueError("이미지 경로가 2개 이상이어야 합니다.")
+
+    images: list[Image.Image] = []
+    first_path: str | PathLike[str] | None = None
+    first_width: int | None = None
+
+    for path in paths:
+        try:
+            with Image.open(path) as image:
+                if image.format != "PNG":
+                    raise ValueError(f"{path}: PNG 파일이 아닙니다.")
+                image.load()
+                if first_width is not None and image.width != first_width:
+                    raise ValueError(
+                        f"{path}: 너비가 {image.width}px로, {first_path}의 "
+                        f"너비 {first_width}px와 다릅니다."
+                    )
+                if first_width is None:
+                    first_path = path
+                    first_width = image.width
+                images.append(image.copy())
+        except FileNotFoundError:
+            raise
+        except (OSError, Image.DecompressionBombError) as error:
+            raise ValueError(f"{path}: 이미지를 열 수 없습니다: {error}") from error
+
+    return images
