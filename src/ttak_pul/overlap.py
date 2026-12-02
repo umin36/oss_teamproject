@@ -6,9 +6,13 @@ import math
 from collections.abc import Sequence
 from dataclasses import dataclass
 
+import numpy as np
 from PIL import Image
 
 from .regions import FixedRegions
+
+# 행의 밝기 표준편차가 이 값 이하이면 글자나 경계가 없는 빈 행으로 봅니다.
+_BLANK_ROW_STD = 2.0
 
 
 @dataclass(frozen=True)
@@ -35,6 +39,29 @@ class OverlapDecision:
 
     height: int | None
     reason: str | None = None
+
+
+def _row_similarity(upper_rows: np.ndarray, lower_rows: np.ndarray) -> float | None:
+    """같은 크기의 두 흑백 구간이 얼마나 비슷한지 0.0~1.0으로 계산합니다.
+
+    양쪽 모두 빈 행(밝기가 거의 고른 행)은 어느 높이에서나 같아 보이므로 비교에서 뺍니다.
+    한쪽에만 글자가 있는 행은 남겨서 차이로 셉니다.
+
+    Args:
+        upper_rows: 앞 이미지 본문의 아래쪽 구간. 모양은 (높이, 너비), 값은 0~255.
+        lower_rows: 뒤 이미지 본문의 위쪽 구간. `upper_rows`와 모양이 같습니다.
+
+    Returns:
+        1.0이면 완전히 같고 0.0이면 전혀 다릅니다. 비교할 행이 없으면 None.
+    """
+    upper_rows = np.asarray(upper_rows, dtype=np.float32)
+    lower_rows = np.asarray(lower_rows, dtype=np.float32)
+    informative = (upper_rows.std(axis=1) > _BLANK_ROW_STD) | (lower_rows.std(axis=1) > _BLANK_ROW_STD)
+    if not informative.any():
+        return None
+
+    diff = np.abs(upper_rows[informative] - lower_rows[informative])
+    return float(np.clip(1.0 - diff.mean() / 255.0, 0.0, 1.0))
 
 
 def find_overlap_candidates(
