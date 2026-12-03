@@ -1,7 +1,9 @@
 import numpy as np
 import pytest
+from PIL import Image
 
-from ttak_pul.overlap import _row_similarity
+from ttak_pul.overlap import _row_similarity, assess_overlap, find_overlap_candidates
+from ttak_pul.regions import FixedRegions
 
 
 def _text_rows(height=4, width=20, seed=0):
@@ -63,3 +65,40 @@ def test_solid_bands_of_different_colors_score_zero():
 def test_different_shapes_raise_value_error():
     with pytest.raises(ValueError):
         _row_similarity(_text_rows(height=4), _text_rows(height=1))
+
+
+def _pieces(long_rows, header=None, footer=None):
+    """긴 이미지를 0~200행, 120~300행 두 조각으로 자릅니다. 정답 겹침 높이는 80입니다."""
+    parts = []
+    for body in (long_rows[:200], long_rows[120:300]):
+        stacked = [p for p in (header, body, footer) if p is not None]
+        parts.append(Image.fromarray(np.vstack(stacked).astype(np.uint8), "L"))
+    return parts
+
+
+def test_true_height_is_first():
+    upper, lower = _pieces(_text_rows(height=300, width=40))
+    assert find_overlap_candidates(upper, lower, FixedRegions())[0].height == 80
+
+
+def test_true_height_is_first_with_fixed_regions():
+    header, footer = _text_rows(height=20, width=40, seed=7), _text_rows(height=10, width=40, seed=8)
+    upper, lower = _pieces(_text_rows(height=300, width=40), header, footer)
+    candidates = find_overlap_candidates(upper, lower, FixedRegions(top=20, bottom=10))
+    assert candidates[0].height == 80
+
+
+def test_no_overlap_returns_empty_list():
+    upper = Image.fromarray(_text_rows(height=200, width=40, seed=1).astype(np.uint8), "L")
+    lower = Image.fromarray(_text_rows(height=200, width=40, seed=2).astype(np.uint8), "L")
+    assert find_overlap_candidates(upper, lower, FixedRegions()) == []
+
+
+def test_repeated_content_gives_several_candidates():
+    upper, lower = _pieces(np.tile(_text_rows(height=40, width=40), (8, 1)))
+    candidates = find_overlap_candidates(upper, lower, FixedRegions(), max_candidates=3)
+
+    assert len(candidates) == 3
+    assert [c.score for c in candidates] == sorted((c.score for c in candidates), reverse=True)
+    assert all(c.height >= 1 and 0.0 <= c.score <= 1.0 for c in candidates)
+    assert assess_overlap(candidates).height is None
