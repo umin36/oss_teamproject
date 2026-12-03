@@ -29,10 +29,11 @@
 ```bash
 python -m venv .venv
 .venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
-pip install -e . mkdocs-material "mkdocstrings[python]"
+pip install -e ".[dev,docs]"      # 라이브러리 + pytest + 문서 도구
+pytest                            # 테스트 실행 (tests/ 전체)
 mkdocs serve                      # 문서 미리보기
 ```
-- 테스트는 아직 없습니다. 추가되면 이 문서에 실행 명령을 적습니다.
+- 코드를 바꾸면 PR을 올리기 전에 `pytest`를 실행해 모든 테스트가 통과하는지 확인하고, 결과를 PR의 "How I tested"에 적습니다.
 
 ## 코드 작성
 - docstring은 Google 스타일로 씁니다. API 문서(`docs/api.md`)가 docstring에서 자동 생성됩니다.

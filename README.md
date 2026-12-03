@@ -65,7 +65,12 @@ stitch_images(files, "notice-merged.png")          # 긴 이미지 한 장으로
 
 ## 5. Tests
 
-TODO (이후 수업에서 추가 예정)
+테스트는 [pytest](https://pytest.org)로 실행합니다. 저장소를 클론한 뒤 개발용 의존성과 함께 설치하고 실행하세요.
+
+```bash
+pip install -e ".[dev]"
+pytest
+```
 
 ## 6. Documentation
 
