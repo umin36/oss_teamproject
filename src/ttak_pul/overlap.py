@@ -6,9 +6,13 @@ import math
 from collections.abc import Sequence
 from dataclasses import dataclass
 
+import numpy as np
 from PIL import Image
 
 from .regions import FixedRegions
+
+# 픽셀의 밝기가 그 행의 배경(중앙값)이나 상대 픽셀과 이 값보다 많이 다르면 비교할 픽셀로 봅니다.
+_INK_THRESHOLD = 16.0
 
 
 @dataclass(frozen=True)
@@ -35,6 +39,37 @@ class OverlapDecision:
 
     height: int | None
     reason: str | None = None
+
+
+def _row_similarity(upper_rows: np.ndarray, lower_rows: np.ndarray) -> float | None:
+    """같은 크기의 두 흑백 구간이 얼마나 비슷한지 0.0~1.0으로 계산합니다.
+
+    배경 픽셀은 어느 높이에서나 같아 보여 점수를 부풀리므로 비교에서 뺍니다.
+    행마다 중앙값을 배경색으로 보고, 어느 한쪽에서 배경과 다른 픽셀(글자, 경계)이나
+    두 구간끼리 밝기가 다른 픽셀(색만 다른 단색 띠 등)만 비교합니다.
+
+    Args:
+        upper_rows: 앞 이미지 본문의 아래쪽 구간. 모양은 (높이, 너비), 값은 0~255.
+        lower_rows: 뒤 이미지 본문의 위쪽 구간. `upper_rows`와 모양이 같습니다.
+
+    Returns:
+        1.0이면 완전히 같고 0.0이면 전혀 다릅니다. 비교할 픽셀이 없으면 None.
+
+    Raises:
+        ValueError: 두 구간의 모양이 다를 때.
+    """
+    upper_rows = np.asarray(upper_rows, dtype=np.float32)
+    lower_rows = np.asarray(lower_rows, dtype=np.float32)
+    if upper_rows.shape != lower_rows.shape:
+        raise ValueError(f"두 구간의 모양이 다릅니다: {upper_rows.shape} != {lower_rows.shape}")
+
+    diff = np.abs(upper_rows - lower_rows)
+    upper_ink = np.abs(upper_rows - np.median(upper_rows, axis=1, keepdims=True)) > _INK_THRESHOLD
+    lower_ink = np.abs(lower_rows - np.median(lower_rows, axis=1, keepdims=True)) > _INK_THRESHOLD
+    compared = upper_ink | lower_ink | (diff > _INK_THRESHOLD)
+    if not compared.any():
+        return None
+    return float(np.clip(1.0 - diff[compared].mean() / 255.0, 0.0, 1.0))
 
 
 def find_overlap_candidates(
