@@ -13,6 +13,12 @@ from .regions import FixedRegions
 
 # 행의 밝기 표준편차가 이 값 이하이면 글자나 경계가 없는 빈 행으로 봅니다.
 _BLANK_ROW_STD = 2.0
+# 점수가 이 값보다 낮은 겹침 높이는 후보로 돌려주지 않습니다. assess_overlap()의 min_score(0.95)보다 낮게 둡니다.
+_MIN_CANDIDATE_SCORE = 0.9
+# 이보다 낮은 겹침은 몇 줄만 우연히 같아도 점수가 높게 나오므로 비교하지 않습니다.
+_MIN_OVERLAP_HEIGHT = 10
+# 비교 속도를 위해 이보다 넓은 이미지는 가로만 이 너비로 줄여서 비교합니다.
+_COMPARE_WIDTH = 256
 
 
 @dataclass(frozen=True)
@@ -77,10 +83,38 @@ def find_overlap_candidates(
         fixed: `detect_fixed_regions()`가 찾은 고정 영역.
         max_candidates: 돌려줄 후보의 최대 개수.
 
+    점수가 기준보다 낮은 높이와, 바로 옆 높이보다 점수가 낮은 높이는 후보에서 뺍니다.
+    그래서 정답 높이 주변(예: 299, 301)이 후보 자리를 차지하지 않습니다.
+
     Returns:
         점수가 높은 순으로 정렬한 후보 목록. 겹치는 부분이 없으면 빈 목록.
     """
-    raise NotImplementedError
+    if max_candidates <= 0:
+        return []
+
+    bodies = []
+    for image in (upper, lower):
+        if image.width > _COMPARE_WIDTH:
+            image = image.resize((_COMPARE_WIDTH, image.height), Image.Resampling.BOX)
+        gray = np.asarray(image.convert("L"), dtype=np.float32)
+        bodies.append(gray[fixed.top : gray.shape[0] - fixed.bottom])
+    upper_body, lower_body = bodies
+
+    # 겹침 높이 h마다 앞 본문의 마지막 h행과 뒤 본문의 첫 h행을 비교합니다.
+    scores: dict[int, float] = {}
+    for height in range(_MIN_OVERLAP_HEIGHT, min(len(upper_body), len(lower_body)) + 1):
+        score = _row_similarity(upper_body[-height:], lower_body[:height])
+        if score is not None:
+            scores[height] = score
+
+    # 점수가 같은 높이가 이어지면 그중 가장 낮은 높이 하나만 남깁니다.
+    peaks = [
+        OverlapCandidate(height=h, score=s)
+        for h, s in scores.items()
+        if s >= _MIN_CANDIDATE_SCORE and s > scores.get(h - 1, -1.0) and s >= scores.get(h + 1, -1.0)
+    ]
+    peaks.sort(key=lambda c: (-c.score, c.height))
+    return peaks[:max_candidates]
 
 
 def assess_overlap(
