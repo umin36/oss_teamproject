@@ -16,6 +16,10 @@ classifiers = [
   "Operating System :: OS Independent",
 ]
 
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+docs = ["mkdocs-material", "mkdocstrings[python]"]
+
 [project.urls]
 Homepage = "https://github.com/umin36/oss_teamproject"
 Documentation = "https://umin36.github.io/oss_teamproject/"
@@ -23,3 +27,7 @@ Issues = "https://github.com/umin36/oss_teamproject/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/ttak_pul"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
