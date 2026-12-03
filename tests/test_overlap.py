@@ -49,6 +49,24 @@ def test_score_is_between_zero_and_one():
         assert 0.0 <= score <= 1.0
 
 
+def test_different_sparse_text_on_white_scores_low():
+    """흰 배경이 대부분인 넓은 행에서 다른 글자는 배경 때문에 점수가 높아지면 안 됩니다."""
+    rng = np.random.default_rng(3)
+    upper, lower = np.full((4, 1080), 255), np.full((4, 1080), 255)
+    upper[rng.random(upper.shape) < 0.05] = 0
+    lower[rng.random(lower.shape) < 0.05] = 0
+    assert _row_similarity(upper, lower) < 0.5
+
+
+def test_solid_bands_of_different_colors_score_zero():
+    assert _row_similarity(np.zeros((5, 20)), np.full((5, 20), 255)) == pytest.approx(0.0)
+
+
+def test_different_shapes_raise_value_error():
+    with pytest.raises(ValueError):
+        _row_similarity(_text_rows(height=4), _text_rows(height=1))
+
+
 def _pieces(long_rows, header=None, footer=None):
     """긴 이미지를 0~200행, 120~300행 두 조각으로 자릅니다. 정답 겹침 높이는 80입니다."""
     parts = []

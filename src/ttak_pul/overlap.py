@@ -11,8 +11,8 @@ from PIL import Image
 
 from .regions import FixedRegions
 
-# 행의 밝기 표준편차가 이 값 이하이면 글자나 경계가 없는 빈 행으로 봅니다.
-_BLANK_ROW_STD = 2.0
+# 픽셀의 밝기가 그 행의 배경(중앙값)이나 상대 픽셀과 이 값보다 많이 다르면 비교할 픽셀로 봅니다.
+_INK_THRESHOLD = 16.0
 # 점수가 이 값보다 낮은 겹침 높이는 후보로 돌려주지 않습니다. assess_overlap()의 min_score(0.95)보다 낮게 둡니다.
 _MIN_CANDIDATE_SCORE = 0.9
 # 이보다 낮은 겹침은 몇 줄만 우연히 같아도 점수가 높게 나오므로 비교하지 않습니다.
@@ -50,24 +50,32 @@ class OverlapDecision:
 def _row_similarity(upper_rows: np.ndarray, lower_rows: np.ndarray) -> float | None:
     """같은 크기의 두 흑백 구간이 얼마나 비슷한지 0.0~1.0으로 계산합니다.
 
-    양쪽 모두 빈 행(밝기가 거의 고른 행)은 어느 높이에서나 같아 보이므로 비교에서 뺍니다.
-    한쪽에만 글자가 있는 행은 남겨서 차이로 셉니다.
+    배경 픽셀은 어느 높이에서나 같아 보여 점수를 부풀리므로 비교에서 뺍니다.
+    행마다 중앙값을 배경색으로 보고, 어느 한쪽에서 배경과 다른 픽셀(글자, 경계)이나
+    두 구간끼리 밝기가 다른 픽셀(색만 다른 단색 띠 등)만 비교합니다.
 
     Args:
         upper_rows: 앞 이미지 본문의 아래쪽 구간. 모양은 (높이, 너비), 값은 0~255.
         lower_rows: 뒤 이미지 본문의 위쪽 구간. `upper_rows`와 모양이 같습니다.
 
     Returns:
-        1.0이면 완전히 같고 0.0이면 전혀 다릅니다. 비교할 행이 없으면 None.
+        1.0이면 완전히 같고 0.0이면 전혀 다릅니다. 비교할 픽셀이 없으면 None.
+
+    Raises:
+        ValueError: 두 구간의 모양이 다를 때.
     """
     upper_rows = np.asarray(upper_rows, dtype=np.float32)
     lower_rows = np.asarray(lower_rows, dtype=np.float32)
-    informative = (upper_rows.std(axis=1) > _BLANK_ROW_STD) | (lower_rows.std(axis=1) > _BLANK_ROW_STD)
-    if not informative.any():
-        return None
+    if upper_rows.shape != lower_rows.shape:
+        raise ValueError(f"두 구간의 모양이 다릅니다: {upper_rows.shape} != {lower_rows.shape}")
 
-    diff = np.abs(upper_rows[informative] - lower_rows[informative])
-    return float(np.clip(1.0 - diff.mean() / 255.0, 0.0, 1.0))
+    diff = np.abs(upper_rows - lower_rows)
+    upper_ink = np.abs(upper_rows - np.median(upper_rows, axis=1, keepdims=True)) > _INK_THRESHOLD
+    lower_ink = np.abs(lower_rows - np.median(lower_rows, axis=1, keepdims=True)) > _INK_THRESHOLD
+    compared = upper_ink | lower_ink | (diff > _INK_THRESHOLD)
+    if not compared.any():
+        return None
+    return float(np.clip(1.0 - diff[compared].mean() / 255.0, 0.0, 1.0))
 
 
 def find_overlap_candidates(
