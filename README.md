@@ -41,14 +41,26 @@ pip install ttak-pul
 
 ## 3. Quick start
 
-스크린샷 이어 붙이기 기능은 구현 중입니다. 완성되면 아래와 같이 사용할 예정입니다. (함수 이름과 인자는 바뀔 수 있습니다.)
+위에서 아래로 스크롤하며 찍은 순서대로 파일을 넘기면, 겹치는 부분을 찾아 긴 PNG 한 장으로 저장합니다.
 
 ```python
-from ttak_pul import stitch_images
+from ttak_pul import merge_screenshots
 
 files = ["notice-01.png", "notice-02.png", "notice-03.png", "notice-04.png"]
-stitch_images(files, "notice-merged.png")          # 긴 이미지 한 장으로 저장
+result = merge_screenshots(files, "notice-merged.png")
 ```
+
+연결 위치가 확실하지 않으면 잘못 붙이지 않고, 파일을 저장하지 않은 채 확인이 필요한 이미지 쌍을 알려 줍니다.
+후보를 보고 그 쌍의 겹침 높이를 직접 지정해 다시 실행하면 됩니다.
+
+```python
+for pair in result.uncertain:
+    print(pair.index, pair.decision.reason, pair.candidates)   # 0번은 1·2번째 사진 사이
+
+result = merge_screenshots(files, "notice-merged.png", overrides={0: 640})
+```
+
+> 아직 TestPyPI의 0.1.0에는 이 기능이 없습니다. 지금은 저장소를 클론해 `pip install -e .`로 설치하면 사용할 수 있습니다.
 
 ## 4. Dependencies
 
