@@ -56,9 +56,8 @@ def merge_screenshots(
 ) -> MergeResult:
     """세로로 스크롤하며 찍은 스크린샷을 긴 이미지 한 장으로 합칩니다.
 
-    입력 검사, 고정 영역 탐지, 겹침 탐색과 판단, 합성을 차례로 실행합니다.
-    겹침 높이를 확정하지 못한 쌍이 있으면 잘못 이어 붙이지 않고, 이미지 없이 결과만 돌려줍니다.
-    그 쌍의 높이를 `overrides`로 지정해 다시 호출하면 합칠 수 있습니다.
+    입력 검사, 고정 영역 탐지, 겹침 탐색과 판단, 합성을 차례로 실행합니다. 확정하지 못한 쌍이
+    있으면 이어 붙이지 않고 결과만 돌려주며, 그 쌍의 높이를 `overrides`로 지정해 다시 부르면 됩니다.
 
     Args:
         paths: 위에서 아래로 찍은 순서대로 정렬한 PNG 파일 경로. 2개 이상.
@@ -70,16 +69,18 @@ def merge_screenshots(
 
     Raises:
         FileNotFoundError: 경로에 파일이 없는 경우.
-        ValueError: 입력 조건이 맞지 않거나, 지정한 겹침 높이가 본문 범위를 벗어난 경우.
-
-    Examples:
-        >>> result = merge_screenshots(["notice-01.png", "notice-02.png"], "merged.png")
-        >>> [pair.index for pair in result.uncertain]
-        []
+        ValueError: 입력 조건이 맞지 않거나, `overrides`의 쌍 번호가 없거나 높이가 0부터
+            두 이미지의 본문 높이 중 작은 값 사이가 아닌 경우(겹침 탐색 전에 검사).
     """
     overrides = overrides or {}
     images = validate_images(paths)
     fixed = detect_fixed_regions(images)
+    bodies = [image.height - fixed.top - fixed.bottom for image in images]
+    for index, height in overrides.items():
+        if not 0 <= index < len(images) - 1:
+            raise ValueError(f"overrides에 없는 쌍 번호입니다: {index} (0부터 {len(images) - 2}까지 쓸 수 있습니다)")
+        if not 0 <= height <= min(bodies[index], bodies[index + 1]):
+            raise ValueError(f"{index}번 쌍의 지정 높이가 본문 범위를 벗어났습니다: {height}px")
 
     pairs = []
     for index, (upper, lower) in enumerate(zip(images, images[1:])):
