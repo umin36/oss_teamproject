@@ -52,6 +52,14 @@ def detect_fixed_regions(images: Sequence[Image.Image]) -> FixedRegions:
         is_fixed = np.max(diffs, axis=0) <= tolerance
         # 맨 끝부터 이어지는 고정 행의 수. 처음으로 다른 행이 나오는 위치입니다.
         count = min_height if is_fixed.all() else int(np.argmin(is_fixed))
+        # 상단 상태 표시줄의 시계처럼 맨 위 5% 안에서만 잠깐 달라지고 다시 같은 행이 이어지면,
+        # 그 뒤의 무늬 있는 행(앱 바 등)까지 고정 영역으로 셉니다. 단색 여백은 이어 붙이지 않습니다.
+        edge = max(1, min_height // 20)
+        if not counts and count < edge and is_fixed[count:edge].any():
+            start = count + int(np.argmax(is_fixed[count:]))
+            end = min_height if is_fixed[start:].all() else start + int(np.argmin(is_fixed[start:]))
+            if np.ptp(aligned[0][start:end], axis=(0, 1)).max() > tolerance:
+                count = end
         # 고정 영역 전체(가로와 세로 모두)가 한 가지 색(빈 여백)이면 메뉴가 아니라 본문 여백으로 봅니다.
         # 단색 바 아래 구분선처럼 행마다 색이 다르면 고정 영역으로 셉니다.
         rows = aligned[0][:count]
