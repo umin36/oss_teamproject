@@ -19,40 +19,45 @@
 
 ## 2. Installation
 
-(아래는 미리 적은 내용입니다. 아직 구현되어 있지 않습니다.)
-Python 3.10 이상이 필요합니다. 현재는 테스트 서버(TestPyPI)에 올라가 있습니다.
+Python 3.10 이상이 필요합니다. 아직 PyPI·TestPyPI에는 배포하지 않았으므로, 저장소를 클론해 설치합니다.
 
 ```bash
-# 1) 가상환경 만들기
+git clone https://github.com/umin36/oss_teamproject.git
+cd oss_teamproject
+
+# 가상환경을 만들고 설치 (Pillow, NumPy가 함께 설치됨)
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-
-# 2) TestPyPI에서 설치 (Pillow, NumPy는 PyPI에서 함께 설치됨)
-pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ ttak-pul==0.1.0
+pip install -e .
 ```
 
-> 설치 이름은 `ttak-pul`(하이픈), 코드에서 import하는 이름은 `ttak_pul`(밑줄)입니다.
+> 설치 이름은 `ttak-pul`(하이픈), 코드에서 import하는 이름은 `ttak_pul`(밑줄)입니다.
 
-정식 PyPI에 배포한 뒤에는 아래 한 줄로 설치할 수 있습니다.
-
-```bash
-pip install ttak-pul
-```
+TestPyPI와 PyPI 배포는 준비 중입니다. 배포 후에는 `pip install ttak-pul` 한 줄로 설치할 수 있게 됩니다.
 
 ## 3. Quick start
 
-스크린샷 이어 붙이기 기능은 구현 중입니다. 완성되면 아래와 같이 사용할 예정입니다. (함수 이름과 인자는 바뀔 수 있습니다.)
+위에서 아래로 스크롤하며 찍은 순서대로 파일을 넘기면, 겹치는 부분을 찾아 긴 PNG 한 장으로 저장합니다.
 
 ```python
-from ttak_pul import stitch_images
+from ttak_pul import merge_screenshots
 
 files = ["notice-01.png", "notice-02.png", "notice-03.png", "notice-04.png"]
-stitch_images(files, "notice-merged.png")          # 긴 이미지 한 장으로 저장
+result = merge_screenshots(files, "notice-merged.png")
+```
+
+연결 위치가 확실하지 않으면 잘못 붙이지 않고, 파일을 저장하지 않은 채 확인이 필요한 이미지 쌍을 알려 줍니다.
+후보를 보고 그 쌍의 겹침 높이를 직접 지정해 다시 실행하면 됩니다.
+`overrides`에 넣는 높이는 상·하단 고정 영역을 뺀 **본문의 겹침 높이(px)**이며, `pair.candidates`에 있는 각 후보의 `height`와 같은 기준입니다.
+
+```python
+for pair in result.uncertain:
+    print(pair.index, pair.decision.reason, pair.candidates)   # 0번은 1·2번째 사진 사이
+
+result = merge_screenshots(files, "notice-merged.png", overrides={0: 640})
 ```
 
 ## 4. Dependencies
-
-(아래는 미리 적은 내용입니다. 아직 구현되어 있지 않습니다.)
 
 `pyproject.toml`의 `dependencies`와 같은 목록입니다. 설치할 때 자동으로 함께 설치됩니다.
 
