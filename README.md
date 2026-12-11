@@ -19,21 +19,24 @@
 
 ## 2. Installation
 
-Python 3.10 이상이 필요합니다. 아직 PyPI·TestPyPI에는 배포하지 않았으므로, 저장소를 클론해 설치합니다.
+Python 3.10 이상이 필요합니다. 현재는 테스트 서버(TestPyPI)에 올라가 있습니다.
 
 ```bash
-git clone https://github.com/umin36/oss_teamproject.git
-cd oss_teamproject
-
-# 가상환경을 만들고 설치 (Pillow, NumPy가 함께 설치됨)
+# 가상환경을 만들고 설치 (Pillow, NumPy는 PyPI에서 함께 설치됨)
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -e .
+pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ ttak-pul==0.2.0
 ```
 
 > 설치 이름은 `ttak-pul`(하이픈), 코드에서 import하는 이름은 `ttak_pul`(밑줄)입니다.
 
-TestPyPI와 PyPI 배포는 준비 중입니다. 배포 후에는 `pip install ttak-pul` 한 줄로 설치할 수 있게 됩니다.
+코드를 고치며 개발하려면 저장소를 클론해 설치합니다.
+
+```bash
+git clone https://github.com/umin36/oss_teamproject.git
+cd oss_teamproject
+pip install -e ".[dev]"
+```
 
 ## 3. Quick start
 
@@ -90,7 +93,7 @@ pytest
 | 버전 | 내용 |
 |---|---|
 | 0.2.0rc1 | 0.2.0 미리보기 (TestPyPI, 리뷰 중인 PR을 합쳐 빌드) |
-| 0.2.0 | `merge_screenshots()`로 입력 검사, 고정 영역 탐지, 겹침 탐색, 합성까지 전체 흐름 제공 |
+| 0.2.0 | `merge_screenshots()`로 입력 검사, 고정 영역 탐지, 겹침 탐색, 합성까지 전체 흐름 제공 (TestPyPI, `v0.2.0`) |
 
 배포는 최유민이 맡습니다. 순서는 다음과 같습니다.
 
