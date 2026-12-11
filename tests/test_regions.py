@@ -38,3 +38,19 @@ def test_detect_fixed_regions(top, bottom, style, expected):
             images.append(image)
 
     assert detect_fixed_regions(images) == FixedRegions(*expected)
+
+
+@pytest.mark.parametrize("bar,expected", [("red", 31), ("white", 0)], ids=["app-bar", "plain-margin"])
+def test_status_bar_clock_change_keeps_bar_below_fixed(bar, expected):
+    # 맨 위 3~6행(시계)만 사진마다 다르고, 7~30행은 모든 사진에서 같으며, 31행부터 본문이 다릅니다.
+    images = []
+    for clock, body in [("black", "blue"), ("gray", "green"), ("white", "yellow")]:
+        image = Image.new("RGB", (40, 200), body)
+        image.paste("silver", (0, 0, 40, 7))
+        image.paste(clock, (30, 3, 38, 7))
+        image.paste(bar, (0, 7, 40, 31))
+        if bar != "white":
+            image.paste("white", (5, 15, 25, 22))
+        images.append(image)
+
+    assert detect_fixed_regions(images) == FixedRegions(top=expected, bottom=0)
