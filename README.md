@@ -82,7 +82,17 @@ pytest
 
 ## 7. Release
 
-TODO (이후 수업에서 추가 예정)
+| 버전 | 내용 |
+|---|---|
+| 0.1.0 | 패키지 구조만 있는 초기 배포 (TestPyPI) |
+| 0.2.0 | `merge_screenshots()`로 입력 검사, 고정 영역 탐지, 겹침 탐색, 합성까지 전체 흐름 제공 |
+
+배포는 최유민이 맡습니다. 순서는 다음과 같습니다.
+
+1. `pyproject.toml`의 `version`을 올리는 PR을 머지합니다.
+2. `main`에서 `python -m build`로 패키지를 만들고, 새 가상환경에 설치해 Quick start를 실행해 봅니다.
+3. `python -m twine upload --repository testpypi dist/*`로 TestPyPI에 올립니다.
+4. `v<버전>` 태그를 달고 GitHub Release에 바뀐 점을 적습니다.
 
 ## 8. Team
 

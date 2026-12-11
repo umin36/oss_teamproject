@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ttak-pul"
-version = "0.1.0"
-description = "여러 장의 사진을 하나의 사진처럼 자연스럽게 이어붙입니다."
+version = "0.2.0"
+description = "세로로 스크롤하며 찍은 스크린샷 여러 장을 긴 이미지 한 장으로 이어 붙입니다."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
