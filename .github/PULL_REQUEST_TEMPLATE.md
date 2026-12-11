@@ -13,6 +13,6 @@ how: generated / completed / refactored / explained / reviewed. Or: none -->
 ## Checklist
 - [ ] I read every line of my own diff
 - [ ] I can explain every line
-- [ ] README or docstring updated if needed Closes
+- [ ] README or docstring updated if needed (or noted here for a follow-up PR)
 
 Closes #
