@@ -1,0 +1,3174 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://umin36.github.io/oss_teamproject/api/">
+      
+      
+        <link rel="prev" href="../roles/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>API - ttak-pul</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#api" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="ttak-pul" class="md-header__button md-logo" aria-label="ttak-pul" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ttak-pul
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              API
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ttak-pul" class="md-nav__button md-logo" aria-label="ttak-pul" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ttak-pul
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proposal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../team-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Team rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        전체 흐름
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.pipeline.MergeResult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MergeResult
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MergeResult">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ttak_pul.pipeline.MergeResult.uncertain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        uncertain
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.pipeline.PairReport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PairReport
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.pipeline.merge_screenshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        merge_screenshots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 입력 검사
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.validate.validate_images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate_images
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 고정 영역 탐지
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.regions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        regions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.regions.FixedRegions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FixedRegions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.regions.detect_fixed_regions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        detect_fixed_regions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3~4. 겹침 탐색과 판단
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.overlap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        overlap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.overlap.OverlapCandidate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OverlapCandidate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.overlap.OverlapDecision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OverlapDecision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.overlap.assess_overlap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        assess_overlap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.overlap.find_overlap_candidates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        find_overlap_candidates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 이미지 합성
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.stitch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stitch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.stitch.stitch_images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stitch_images
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        전체 흐름
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.pipeline.MergeResult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MergeResult
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MergeResult">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ttak_pul.pipeline.MergeResult.uncertain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        uncertain
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.pipeline.PairReport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PairReport
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.pipeline.merge_screenshots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        merge_screenshots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 입력 검사
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.validate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.validate.validate_images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        validate_images
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 고정 영역 탐지
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.regions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        regions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.regions.FixedRegions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FixedRegions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.regions.detect_fixed_regions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        detect_fixed_regions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3~4. 겹침 탐색과 판단
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.overlap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        overlap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.overlap.OverlapCandidate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OverlapCandidate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.overlap.OverlapDecision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OverlapDecision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.overlap.assess_overlap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        assess_overlap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.overlap.find_overlap_candidates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        find_overlap_candidates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 이미지 합성
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.stitch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stitch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttak_pul.stitch.stitch_images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stitch_images
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="api">API</h1>
+<p>대부분은 <code>merge_screenshots()</code> 하나로 충분합니다. 나머지 함수는 처리 과정의 각 단계를 따로 쓰고 싶을 때 사용합니다.</p>
+<h2 id="_1">전체 흐름</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="ttak_pul.pipeline"></a>
+    <div class="doc doc-contents first">
+
+        <p>전체 흐름: 스크린샷 파일들을 검사하고, 겹침을 찾아 긴 이미지 한 장으로 합칩니다.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="ttak_pul.pipeline.MergeResult" class="doc doc-heading">
+            <code>MergeResult</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p><code>merge_screenshots()</code>의 결과입니다.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="ttak_pul.pipeline.MergeResult.image">image</span></code></td>
+            <td>
+                  <code><span title="PIL.Image.Image">Image</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>합친 긴 이미지. 확정하지 못한 쌍이 하나라도 있으면 None.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="ttak_pul.pipeline.MergeResult.fixed">fixed</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="FixedRegions
+
+
+  
+      dataclass
+   (ttak_pul.regions.FixedRegions)" href="#ttak_pul.regions.FixedRegions">FixedRegions</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>찾은 상단과 하단 고정 영역.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="ttak_pul.pipeline.MergeResult.pairs">pairs</span></code></td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="PairReport
+
+
+  
+      dataclass
+   (ttak_pul.pipeline.PairReport)" href="#ttak_pul.pipeline.PairReport">PairReport</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>이웃한 이미지 쌍마다의 판단 결과.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>src/ttak_pul/pipeline.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MergeResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""`merge_screenshots()`의 결과입니다.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        image: 합친 긴 이미지. 확정하지 못한 쌍이 하나라도 있으면 None.</span>
+<span class="sd">        fixed: 찾은 상단과 하단 고정 영역.</span>
+<span class="sd">        pairs: 이웃한 이미지 쌍마다의 판단 결과.</span>
+<span class="sd">    """</span>
+
+    <span class="n">image</span><span class="p">:</span> <span class="n">Image</span><span class="o">.</span><span class="n">Image</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">fixed</span><span class="p">:</span> <span class="n">FixedRegions</span>
+    <span class="n">pairs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">PairReport</span><span class="p">]</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">uncertain</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">PairReport</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""겹침 높이를 확정하지 못해 확인이 필요한 쌍의 목록."""</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">pair</span> <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">pairs</span> <span class="k">if</span> <span class="n">pair</span><span class="o">.</span><span class="n">decision</span><span class="o">.</span><span class="n">height</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">]</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="ttak_pul.pipeline.MergeResult.uncertain" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">uncertain</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>겹침 높이를 확정하지 못해 확인이 필요한 쌍의 목록.</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="ttak_pul.pipeline.PairReport" class="doc doc-heading">
+            <code>PairReport</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>이웃한 두 이미지(<code>index</code>번과 <code>index + 1</code>번)의 겹침 판단 결과입니다.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="ttak_pul.pipeline.PairReport.index">index</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>앞 이미지의 번호(0부터).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="ttak_pul.pipeline.PairReport.candidates">candidates</span></code></td>
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="OverlapCandidate
+
+
+  
+      dataclass
+   (ttak_pul.overlap.OverlapCandidate)" href="#ttak_pul.overlap.OverlapCandidate">OverlapCandidate</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>찾은 겹침 높이 후보. 사용자가 높이를 지정했으면 빈 목록.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="ttak_pul.pipeline.PairReport.decision">decision</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="OverlapDecision
+
+
+  
+      dataclass
+   (ttak_pul.overlap.OverlapDecision)" href="#ttak_pul.overlap.OverlapDecision">OverlapDecision</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>판단 결과. 확정하지 못했으면 <code>decision.height</code>가 None.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>src/ttak_pul/pipeline.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PairReport</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""이웃한 두 이미지(`index`번과 `index + 1`번)의 겹침 판단 결과입니다.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        index: 앞 이미지의 번호(0부터).</span>
+<span class="sd">        candidates: 찾은 겹침 높이 후보. 사용자가 높이를 지정했으면 빈 목록.</span>
+<span class="sd">        decision: 판단 결과. 확정하지 못했으면 `decision.height`가 None.</span>
+<span class="sd">    """</span>
+
+    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">candidates</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">OverlapCandidate</span><span class="p">]</span>
+    <span class="n">decision</span><span class="p">:</span> <span class="n">OverlapDecision</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="ttak_pul.pipeline.merge_screenshots" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">merge_screenshots</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">overrides</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>세로로 스크롤하며 찍은 스크린샷을 긴 이미지 한 장으로 합칩니다.</p>
+<p>입력 검사, 고정 영역 탐지, 겹침 탐색과 판단, 합성을 차례로 실행합니다. 확정하지 못한 쌍이
+있으면 이어 붙이지 않고 결과만 돌려주며, 그 쌍의 높이를 <code>overrides</code>로 지정해 다시 부르면 됩니다.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>paths</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="str">str</span> | <span title="os.PathLike">PathLike</span>[<span title="str">str</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>위에서 아래로 찍은 순서대로 정렬한 PNG 파일 경로. 2개 이상.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>out</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | <span title="os.PathLike">PathLike</span>[<span title="str">str</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>합친 이미지를 저장할 PNG 경로. None이면 저장하지 않습니다.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>overrides</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Mapping">Mapping</span>[<span title="int">int</span>, <span title="int">int</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>쌍 번호(앞 이미지의 번호)별로 직접 지정할 겹침 높이(px, 본문 기준).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="MergeResult
+
+
+  
+      dataclass
+   (ttak_pul.pipeline.MergeResult)" href="#ttak_pul.pipeline.MergeResult">MergeResult</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>합친 이미지와 쌍마다의 판단 결과. 확인이 필요한 쌍은 <code>uncertain</code>에 있습니다.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="FileNotFoundError">FileNotFoundError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>경로에 파일이 없는 경우.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>입력 조건이 맞지 않거나, <code>overrides</code>의 쌍 번호가 없거나 높이가 0부터
+두 이미지의 본문 높이 중 작은 값 사이가 아닌 경우(겹침 탐색 전에 검사).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/ttak_pul/pipeline.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 52</span>
+<span class="normal"> 53</span>
+<span class="normal"> 54</span>
+<span class="normal"> 55</span>
+<span class="normal"> 56</span>
+<span class="normal"> 57</span>
+<span class="normal"> 58</span>
+<span class="normal"> 59</span>
+<span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">merge_screenshots</span><span class="p">(</span>
+    <span class="n">paths</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
+    <span class="n">out</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">overrides</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MergeResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""세로로 스크롤하며 찍은 스크린샷을 긴 이미지 한 장으로 합칩니다.</span>
+
+<span class="sd">    입력 검사, 고정 영역 탐지, 겹침 탐색과 판단, 합성을 차례로 실행합니다. 확정하지 못한 쌍이</span>
+<span class="sd">    있으면 이어 붙이지 않고 결과만 돌려주며, 그 쌍의 높이를 `overrides`로 지정해 다시 부르면 됩니다.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        paths: 위에서 아래로 찍은 순서대로 정렬한 PNG 파일 경로. 2개 이상.</span>
+<span class="sd">        out: 합친 이미지를 저장할 PNG 경로. None이면 저장하지 않습니다.</span>
+<span class="sd">        overrides: 쌍 번호(앞 이미지의 번호)별로 직접 지정할 겹침 높이(px, 본문 기준).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        합친 이미지와 쌍마다의 판단 결과. 확인이 필요한 쌍은 `uncertain`에 있습니다.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        FileNotFoundError: 경로에 파일이 없는 경우.</span>
+<span class="sd">        ValueError: 입력 조건이 맞지 않거나, `overrides`의 쌍 번호가 없거나 높이가 0부터</span>
+<span class="sd">            두 이미지의 본문 높이 중 작은 값 사이가 아닌 경우(겹침 탐색 전에 검사).</span>
+<span class="sd">    """</span>
+    <span class="n">overrides</span> <span class="o">=</span> <span class="n">overrides</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="n">images</span> <span class="o">=</span> <span class="n">validate_images</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span>
+    <span class="n">fixed</span> <span class="o">=</span> <span class="n">detect_fixed_regions</span><span class="p">(</span><span class="n">images</span><span class="p">)</span>
+    <span class="n">bodies</span> <span class="o">=</span> <span class="p">[</span><span class="n">image</span><span class="o">.</span><span class="n">height</span> <span class="o">-</span> <span class="n">fixed</span><span class="o">.</span><span class="n">top</span> <span class="o">-</span> <span class="n">fixed</span><span class="o">.</span><span class="n">bottom</span> <span class="k">for</span> <span class="n">image</span> <span class="ow">in</span> <span class="n">images</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">height</span> <span class="ow">in</span> <span class="n">overrides</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">images</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"overrides에 없는 쌍 번호입니다: </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2"> (0부터 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">images</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="si">}</span><span class="s2">까지 쓸 수 있습니다)"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">height</span> <span class="o">&lt;=</span> <span class="nb">min</span><span class="p">(</span><span class="n">bodies</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">bodies</span><span class="p">[</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">번 쌍의 지정 높이가 본문 범위를 벗어났습니다: </span><span class="si">{</span><span class="n">height</span><span class="si">}</span><span class="s2">px"</span><span class="p">)</span>
+
+    <span class="n">pairs</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">lower</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">images</span><span class="p">,</span> <span class="n">images</span><span class="p">[</span><span class="mi">1</span><span class="p">:])):</span>
+        <span class="k">if</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">overrides</span><span class="p">:</span>
+            <span class="n">pairs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PairReport</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="p">[],</span> <span class="n">OverlapDecision</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="n">overrides</span><span class="p">[</span><span class="n">index</span><span class="p">])))</span>
+            <span class="k">continue</span>
+        <span class="n">candidates</span> <span class="o">=</span> <span class="n">find_overlap_candidates</span><span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">lower</span><span class="p">,</span> <span class="n">fixed</span><span class="p">)</span>
+        <span class="n">pairs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PairReport</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">candidates</span><span class="p">,</span> <span class="n">assess_overlap</span><span class="p">(</span><span class="n">candidates</span><span class="p">)))</span>
+
+    <span class="n">heights</span> <span class="o">=</span> <span class="p">[</span><span class="n">pair</span><span class="o">.</span><span class="n">decision</span><span class="o">.</span><span class="n">height</span> <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">]</span>
+    <span class="k">if</span> <span class="kc">None</span> <span class="ow">in</span> <span class="n">heights</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">MergeResult</span><span class="p">(</span><span class="n">image</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fixed</span><span class="o">=</span><span class="n">fixed</span><span class="p">,</span> <span class="n">pairs</span><span class="o">=</span><span class="n">pairs</span><span class="p">)</span>
+
+    <span class="n">image</span> <span class="o">=</span> <span class="n">stitch_images</span><span class="p">(</span><span class="n">images</span><span class="p">,</span> <span class="n">heights</span><span class="p">,</span> <span class="n">fixed</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">out</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">image</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"PNG"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">MergeResult</span><span class="p">(</span><span class="n">image</span><span class="o">=</span><span class="n">image</span><span class="p">,</span> <span class="n">fixed</span><span class="o">=</span><span class="n">fixed</span><span class="p">,</span> <span class="n">pairs</span><span class="o">=</span><span class="n">pairs</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="1">1. 입력 검사</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="ttak_pul.validate"></a>
+    <div class="doc doc-contents first">
+
+        <p>입력 검사: 이어 붙일 스크린샷이 조건을 만족하는지 확인합니다.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="ttak_pul.validate.validate_images" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">validate_images</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>이어 붙일 스크린샷을 열고 입력 조건을 확인합니다.</p>
+<p>조건: 이미지가 2장 이상이고, 모두 PNG이며, 너비가 모두 같아야 합니다.
+입력 순서는 바꾸지 않습니다.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>paths</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="str">str</span> | <span title="os.PathLike">PathLike</span>[<span title="str">str</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>위에서 아래로 찍은 순서대로 정렬한 이미지 파일 경로.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<span title="PIL.Image.Image">Image</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>입력 순서 그대로 연 이미지 목록.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="FileNotFoundError">FileNotFoundError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>경로에 파일이 없는 경우.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>이미지가 2장보다 적거나, 이미지 파일을 열 수 없거나, PNG가 아니거나,
+너비가 서로 다른 경우. 메시지에 문제가 된 파일과 이유를 담습니다.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">images</span> <span class="o">=</span> <span class="n">validate_images</span><span class="p">([</span><span class="s2">"notice-01.png"</span><span class="p">,</span> <span class="s2">"notice-02.png"</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">images</span><span class="p">)</span>
+<span class="go">2</span>
+</code></pre></div>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/ttak_pul/validate.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">validate_images</span><span class="p">(</span><span class="n">paths</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Image</span><span class="o">.</span><span class="n">Image</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""이어 붙일 스크린샷을 열고 입력 조건을 확인합니다.</span>
+
+<span class="sd">    조건: 이미지가 2장 이상이고, 모두 PNG이며, 너비가 모두 같아야 합니다.</span>
+<span class="sd">    입력 순서는 바꾸지 않습니다.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        paths: 위에서 아래로 찍은 순서대로 정렬한 이미지 파일 경로.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        입력 순서 그대로 연 이미지 목록.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        FileNotFoundError: 경로에 파일이 없는 경우.</span>
+<span class="sd">        ValueError: 이미지가 2장보다 적거나, 이미지 파일을 열 수 없거나, PNG가 아니거나,</span>
+<span class="sd">            너비가 서로 다른 경우. 메시지에 문제가 된 파일과 이유를 담습니다.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; images = validate_images(["notice-01.png", "notice-02.png"])</span>
+<span class="sd">        &gt;&gt;&gt; len(images)</span>
+<span class="sd">        2</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"이미지 경로가 2개 이상이어야 합니다."</span><span class="p">)</span>
+
+    <span class="n">images</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Image</span><span class="o">.</span><span class="n">Image</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">first_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">first_width</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">paths</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">image</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">image</span><span class="o">.</span><span class="n">format</span> <span class="o">!=</span> <span class="s2">"PNG"</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: PNG 파일이 아닙니다."</span><span class="p">)</span>
+                <span class="n">image</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">first_width</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">image</span><span class="o">.</span><span class="n">width</span> <span class="o">!=</span> <span class="n">first_width</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: 너비가 </span><span class="si">{</span><span class="n">image</span><span class="o">.</span><span class="n">width</span><span class="si">}</span><span class="s2">px로, </span><span class="si">{</span><span class="n">first_path</span><span class="si">}</span><span class="s2">의 "</span>
+                        <span class="sa">f</span><span class="s2">"너비 </span><span class="si">{</span><span class="n">first_width</span><span class="si">}</span><span class="s2">px와 다릅니다."</span>
+                    <span class="p">)</span>
+                <span class="k">if</span> <span class="n">first_width</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">first_path</span> <span class="o">=</span> <span class="n">path</span>
+                    <span class="n">first_width</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">width</span>
+                <span class="n">images</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
+        <span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
+            <span class="k">raise</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">OSError</span><span class="p">,</span> <span class="n">Image</span><span class="o">.</span><span class="n">DecompressionBombError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: 이미지를 열 수 없습니다: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+
+    <span class="k">return</span> <span class="n">images</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="2">2. 고정 영역 탐지</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="ttak_pul.regions"></a>
+    <div class="doc doc-contents first">
+
+        <p>고정 영역 탐지: 모든 스크린샷에 반복되는 상단 메뉴와 하단 버튼을 찾습니다.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="ttak_pul.regions.FixedRegions" class="doc doc-heading">
+            <code>FixedRegions</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>모든 스크린샷의 같은 위치에 반복되는 상단과 하단 고정 영역의 높이입니다.</p>
+<p>고정 영역을 뺀 나머지가 본문입니다.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="ttak_pul.regions.FixedRegions.top">top</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>상단 고정 영역(메뉴 등)의 높이(px). 없으면 0.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="ttak_pul.regions.FixedRegions.bottom">bottom</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>하단 고정 영역(버튼 등)의 높이(px). 없으면 0.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>src/ttak_pul/regions.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FixedRegions</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""모든 스크린샷의 같은 위치에 반복되는 상단과 하단 고정 영역의 높이입니다.</span>
+
+<span class="sd">    고정 영역을 뺀 나머지가 본문입니다.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        top: 상단 고정 영역(메뉴 등)의 높이(px). 없으면 0.</span>
+<span class="sd">        bottom: 하단 고정 영역(버튼 등)의 높이(px). 없으면 0.</span>
+<span class="sd">    """</span>
+
+    <span class="n">top</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">bottom</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="ttak_pul.regions.detect_fixed_regions" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">detect_fixed_regions</span><span class="p">(</span><span class="n">images</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>여러 스크린샷에 반복되는 상단과 하단 고정 영역의 높이를 찾습니다.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>images</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="PIL.Image.Image">Image</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>validate_images()</code>를 통과한 이미지 목록. 2장 이상이고 너비가 모두 같습니다.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="FixedRegions
+
+
+  
+      dataclass
+   (ttak_pul.regions.FixedRegions)" href="#ttak_pul.regions.FixedRegions">FixedRegions</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>찾은 고정 영역. 고정 영역이 없으면 <code>FixedRegions(top=0, bottom=0)</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="FixedRegions
+
+
+  
+      dataclass
+   (ttak_pul.regions.FixedRegions)" href="#ttak_pul.regions.FixedRegions">FixedRegions</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>top + bottom</code>은 가장 짧은 이미지의 높이보다 작습니다.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">detect_fixed_regions</span><span class="p">(</span><span class="n">images</span><span class="p">)</span>
+<span class="go">FixedRegions(top=120, bottom=0)</span>
+</code></pre></div>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/ttak_pul/regions.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">detect_fixed_regions</span><span class="p">(</span><span class="n">images</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Image</span><span class="o">.</span><span class="n">Image</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">FixedRegions</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""여러 스크린샷에 반복되는 상단과 하단 고정 영역의 높이를 찾습니다.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        images: `validate_images()`를 통과한 이미지 목록. 2장 이상이고 너비가 모두 같습니다.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        찾은 고정 영역. 고정 영역이 없으면 `FixedRegions(top=0, bottom=0)`.</span>
+<span class="sd">        `top + bottom`은 가장 짧은 이미지의 높이보다 작습니다.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; detect_fixed_regions(images)</span>
+<span class="sd">        FixedRegions(top=120, bottom=0)</span>
+<span class="sd">    """</span>
+    <span class="c1"># 행 비교 기준. 압축이나 렌더링 때문에 생기는 작은 차이(0~255 중 3 이하)는 같은 것으로 봅니다.</span>
+    <span class="n">tolerance</span> <span class="o">=</span> <span class="mf">3.0</span>
+    <span class="n">arrays</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"RGB"</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int16</span><span class="p">)</span> <span class="k">for</span> <span class="n">image</span> <span class="ow">in</span> <span class="n">images</span><span class="p">]</span>
+    <span class="n">min_height</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">array</span> <span class="ow">in</span> <span class="n">arrays</span><span class="p">)</span>
+
+    <span class="c1"># 상단은 위쪽 끝을, 하단은 아래쪽 끝을 맞춰 가장 짧은 이미지 높이까지만 비교합니다.</span>
+    <span class="c1"># 하단은 이미지를 위아래로 뒤집어 상단과 같은 방법으로 셉니다.</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">aligned</span> <span class="ow">in</span> <span class="p">([</span><span class="n">a</span><span class="p">[:</span><span class="n">min_height</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">arrays</span><span class="p">],</span> <span class="p">[</span><span class="n">a</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">][:</span><span class="n">min_height</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">arrays</span><span class="p">]):</span>
+        <span class="c1"># aligned[i][y]는 i번째 이미지의 y번째 행입니다. 첫 이미지와의 평균 차이를 잽니다.</span>
+        <span class="n">diffs</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">aligned</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">aligned</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span>
+        <span class="n">is_fixed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">diffs</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">tolerance</span>
+        <span class="c1"># 맨 끝부터 이어지는 고정 행의 수. 처음으로 다른 행이 나오는 위치입니다.</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="n">min_height</span> <span class="k">if</span> <span class="n">is_fixed</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">is_fixed</span><span class="p">))</span>
+        <span class="c1"># 상단 상태 표시줄의 시계처럼 맨 위 5% 안에서만 잠깐 달라지고 다시 같은 행이 이어지면,</span>
+        <span class="c1"># 그 뒤의 무늬 있는 행(앱 바 등)까지 고정 영역으로 셉니다. 단색 여백은 이어 붙이지 않습니다.</span>
+        <span class="n">edge</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">min_height</span> <span class="o">//</span> <span class="mi">20</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">counts</span> <span class="ow">and</span> <span class="n">count</span> <span class="o">&lt;</span> <span class="n">edge</span> <span class="ow">and</span> <span class="n">is_fixed</span><span class="p">[</span><span class="n">count</span><span class="p">:</span><span class="n">edge</span><span class="p">]</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+            <span class="n">start</span> <span class="o">=</span> <span class="n">count</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">is_fixed</span><span class="p">[</span><span class="n">count</span><span class="p">:]))</span>
+            <span class="n">end</span> <span class="o">=</span> <span class="n">min_height</span> <span class="k">if</span> <span class="n">is_fixed</span><span class="p">[</span><span class="n">start</span><span class="p">:]</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="k">else</span> <span class="n">start</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">is_fixed</span><span class="p">[</span><span class="n">start</span><span class="p">:]))</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span><span class="n">aligned</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">tolerance</span><span class="p">:</span>
+                <span class="n">count</span> <span class="o">=</span> <span class="n">end</span>
+        <span class="c1"># 고정 영역 전체(가로와 세로 모두)가 한 가지 색(빈 여백)이면 메뉴가 아니라 본문 여백으로 봅니다.</span>
+        <span class="c1"># 단색 바 아래 구분선처럼 행마다 색이 다르면 고정 영역으로 셉니다.</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">aligned</span><span class="p">[</span><span class="mi">0</span><span class="p">][:</span><span class="n">count</span><span class="p">]</span>
+        <span class="n">has_content</span> <span class="o">=</span> <span class="n">count</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">tolerance</span>
+        <span class="n">counts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">count</span> <span class="k">if</span> <span class="n">has_content</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">top</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">=</span> <span class="n">counts</span>
+    <span class="c1"># 모든 행이 같으면(본문이 남지 않으면) 고정 영역을 구분할 수 없으므로 없는 것으로 봅니다.</span>
+    <span class="k">if</span> <span class="n">top</span> <span class="o">+</span> <span class="n">bottom</span> <span class="o">&gt;=</span> <span class="n">min_height</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">FixedRegions</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">FixedRegions</span><span class="p">(</span><span class="n">top</span><span class="o">=</span><span class="n">top</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="n">bottom</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="34">3~4. 겹침 탐색과 판단</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="ttak_pul.overlap"></a>
+    <div class="doc doc-contents first">
+
+        <p>겹침 탐색과 판단: 이웃한 두 스크린샷이 겹치는 높이를 찾고 확정할 수 있는지 판단합니다.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="ttak_pul.overlap.OverlapCandidate" class="doc doc-heading">
+            <code>OverlapCandidate</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>두 이미지가 겹치는 높이의 후보입니다.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="ttak_pul.overlap.OverlapCandidate.height">height</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>앞 이미지 본문의 아래쪽과 뒤 이미지 본문의 위쪽이 겹치는 높이(px). 1 이상.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="ttak_pul.overlap.OverlapCandidate.score">score</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>겹치는 구간의 유사도. 0.0(전혀 다름)부터 1.0(완전히 같음)까지.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>src/ttak_pul/overlap.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">OverlapCandidate</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""두 이미지가 겹치는 높이의 후보입니다.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        height: 앞 이미지 본문의 아래쪽과 뒤 이미지 본문의 위쪽이 겹치는 높이(px). 1 이상.</span>
+<span class="sd">        score: 겹치는 구간의 유사도. 0.0(전혀 다름)부터 1.0(완전히 같음)까지.</span>
+<span class="sd">    """</span>
+
+    <span class="n">height</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">score</span><span class="p">:</span> <span class="nb">float</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="ttak_pul.overlap.OverlapDecision" class="doc doc-heading">
+            <code>OverlapDecision</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>겹침 높이를 확정할 수 있는지 판단한 결과입니다.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="ttak_pul.overlap.OverlapDecision.height">height</span></code></td>
+            <td>
+                  <code><span title="int">int</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>확정한 겹침 높이(px). 확정할 수 없으면 None.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="ttak_pul.overlap.OverlapDecision.reason">reason</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>확정하지 못한 이유. 확정했으면 None.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>src/ttak_pul/overlap.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">OverlapDecision</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""겹침 높이를 확정할 수 있는지 판단한 결과입니다.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        height: 확정한 겹침 높이(px). 확정할 수 없으면 None.</span>
+<span class="sd">        reason: 확정하지 못한 이유. 확정했으면 None.</span>
+<span class="sd">    """</span>
+
+    <span class="n">height</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">reason</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="ttak_pul.overlap.assess_overlap" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">assess_overlap</span><span class="p">(</span><span class="n">candidates</span><span class="p">,</span> <span class="n">min_score</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">min_gap</span><span class="o">=</span><span class="mf">0.02</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>겹침 높이 후보 중 하나를 확정할 수 있는지 판단합니다.</p>
+<p>가장 높은 후보의 점수가 <code>min_score</code> 이상이고, 두 번째 후보보다 <code>min_gap</code> 이상 높으면 확정합니다.
+후보가 없거나, 점수가 낮거나, 여러 후보의 점수가 비슷하면 확정하지 않고 이유를 남깁니다.
+후보의 순서는 상관없고, 기준값과 같은 점수나 점수 차는 부동소수점 오차를 감안해 통과로 봅니다.
+점수가 NaN인 후보는 무시합니다.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>candidates</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<a class="autorefs autorefs-internal" title="OverlapCandidate
+
+
+  
+      dataclass
+   (ttak_pul.overlap.OverlapCandidate)" href="#ttak_pul.overlap.OverlapCandidate">OverlapCandidate</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>find_overlap_candidates()</code>가 돌려준 후보 목록.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>min_score</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>확정에 필요한 최소 점수.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.95</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>min_gap</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>가장 높은 후보와 두 번째 후보 사이에 필요한 최소 점수 차이.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.02</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="OverlapDecision
+
+
+  
+      dataclass
+   (ttak_pul.overlap.OverlapDecision)" href="#ttak_pul.overlap.OverlapDecision">OverlapDecision</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>판단 결과. 확정했으면 <code>height</code>에 높이가, 아니면 <code>reason</code>에 이유가 들어갑니다.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">assess_overlap</span><span class="p">([</span><span class="n">OverlapCandidate</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">score</span><span class="o">=</span><span class="mf">0.99</span><span class="p">)])</span>
+<span class="go">OverlapDecision(height=300, reason=None)</span>
+</code></pre></div>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/ttak_pul/overlap.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">assess_overlap</span><span class="p">(</span>
+    <span class="n">candidates</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">OverlapCandidate</span><span class="p">],</span> <span class="n">min_score</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.95</span><span class="p">,</span> <span class="n">min_gap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.02</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OverlapDecision</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""겹침 높이 후보 중 하나를 확정할 수 있는지 판단합니다.</span>
+
+<span class="sd">    가장 높은 후보의 점수가 `min_score` 이상이고, 두 번째 후보보다 `min_gap` 이상 높으면 확정합니다.</span>
+<span class="sd">    후보가 없거나, 점수가 낮거나, 여러 후보의 점수가 비슷하면 확정하지 않고 이유를 남깁니다.</span>
+<span class="sd">    후보의 순서는 상관없고, 기준값과 같은 점수나 점수 차는 부동소수점 오차를 감안해 통과로 봅니다.</span>
+<span class="sd">    점수가 NaN인 후보는 무시합니다.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        candidates: `find_overlap_candidates()`가 돌려준 후보 목록.</span>
+<span class="sd">        min_score: 확정에 필요한 최소 점수.</span>
+<span class="sd">        min_gap: 가장 높은 후보와 두 번째 후보 사이에 필요한 최소 점수 차이.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        판단 결과. 확정했으면 `height`에 높이가, 아니면 `reason`에 이유가 들어갑니다.</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; assess_overlap([OverlapCandidate(height=300, score=0.99)])</span>
+<span class="sd">        OverlapDecision(height=300, reason=None)</span>
+<span class="sd">    """</span>
+    <span class="c1"># 점수가 NaN인 후보는 비교할 수 없으므로 제외합니다. 남기면 정렬 결과가 틀어져 NaN 후보를 확정할 수 있습니다.</span>
+    <span class="n">valid</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">candidates</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">score</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">valid</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">OverlapDecision</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">reason</span><span class="o">=</span><span class="s2">"겹침 후보가 없습니다."</span><span class="p">)</span>
+
+    <span class="n">ranked</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">valid</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">score</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">best</span> <span class="o">=</span> <span class="n">ranked</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">best</span><span class="o">.</span><span class="n">score</span> <span class="o">&lt;</span> <span class="n">min_score</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">best</span><span class="o">.</span><span class="n">score</span><span class="p">,</span> <span class="n">min_score</span><span class="p">,</span> <span class="n">abs_tol</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">OverlapDecision</span><span class="p">(</span>
+            <span class="n">height</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">reason</span><span class="o">=</span><span class="sa">f</span><span class="s2">"최고 점수 </span><span class="si">{</span><span class="n">best</span><span class="o">.</span><span class="n">score</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">가 기준 </span><span class="si">{</span><span class="n">min_score</span><span class="si">}</span><span class="s2">보다 낮습니다."</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ranked</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">gap</span> <span class="o">=</span> <span class="n">best</span><span class="o">.</span><span class="n">score</span> <span class="o">-</span> <span class="n">ranked</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">score</span>
+        <span class="k">if</span> <span class="n">gap</span> <span class="o">&lt;</span> <span class="n">min_gap</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">gap</span><span class="p">,</span> <span class="n">min_gap</span><span class="p">,</span> <span class="n">abs_tol</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">OverlapDecision</span><span class="p">(</span>
+                <span class="n">height</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">reason</span><span class="o">=</span><span class="sa">f</span><span class="s2">"1위와 2위 후보의 점수 차 </span><span class="si">{</span><span class="n">gap</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">가 기준 </span><span class="si">{</span><span class="n">min_gap</span><span class="si">}</span><span class="s2">보다 작습니다."</span>
+            <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">OverlapDecision</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="n">best</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="ttak_pul.overlap.find_overlap_candidates" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">find_overlap_candidates</span><span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">lower</span><span class="p">,</span> <span class="n">fixed</span><span class="p">,</span> <span class="n">max_candidates</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>이웃한 두 이미지가 겹치는 높이의 후보를 찾습니다.</p>
+<p>고정 영역은 비교에서 빼고, 앞 이미지 본문의 아래쪽과 뒤 이미지 본문의 위쪽을 비교합니다.
+점수가 기준보다 낮은 높이와, 바로 옆 높이보다 점수가 낮은 높이는 후보에서 뺍니다.
+그래서 정답 높이 주변(예: 299, 301)이 후보 자리를 차지하지 않습니다.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>upper</code>
+            </td>
+            <td>
+                  <code><span title="PIL.Image.Image">Image</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>앞(위쪽) 이미지.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>lower</code>
+            </td>
+            <td>
+                  <code><span title="PIL.Image.Image">Image</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>바로 다음(아래쪽) 이미지. 너비는 <code>upper</code>와 같습니다.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>fixed</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="FixedRegions
+
+
+  
+      dataclass
+   (ttak_pul.regions.FixedRegions)" href="#ttak_pul.regions.FixedRegions">FixedRegions</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>detect_fixed_regions()</code>가 찾은 고정 영역.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>max_candidates</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>돌려줄 후보의 최대 개수.</p>
+              </div>
+            </td>
+            <td>
+                  <code>5</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="OverlapCandidate
+
+
+  
+      dataclass
+   (ttak_pul.overlap.OverlapCandidate)" href="#ttak_pul.overlap.OverlapCandidate">OverlapCandidate</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>점수가 높은 순으로 정렬한 후보 목록. 겹치는 부분이 없으면 빈 목록.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/ttak_pul/overlap.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">find_overlap_candidates</span><span class="p">(</span>
+    <span class="n">upper</span><span class="p">:</span> <span class="n">Image</span><span class="o">.</span><span class="n">Image</span><span class="p">,</span> <span class="n">lower</span><span class="p">:</span> <span class="n">Image</span><span class="o">.</span><span class="n">Image</span><span class="p">,</span> <span class="n">fixed</span><span class="p">:</span> <span class="n">FixedRegions</span><span class="p">,</span> <span class="n">max_candidates</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">OverlapCandidate</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""이웃한 두 이미지가 겹치는 높이의 후보를 찾습니다.</span>
+
+<span class="sd">    고정 영역은 비교에서 빼고, 앞 이미지 본문의 아래쪽과 뒤 이미지 본문의 위쪽을 비교합니다.</span>
+<span class="sd">    점수가 기준보다 낮은 높이와, 바로 옆 높이보다 점수가 낮은 높이는 후보에서 뺍니다.</span>
+<span class="sd">    그래서 정답 높이 주변(예: 299, 301)이 후보 자리를 차지하지 않습니다.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        upper: 앞(위쪽) 이미지.</span>
+<span class="sd">        lower: 바로 다음(아래쪽) 이미지. 너비는 `upper`와 같습니다.</span>
+<span class="sd">        fixed: `detect_fixed_regions()`가 찾은 고정 영역.</span>
+<span class="sd">        max_candidates: 돌려줄 후보의 최대 개수.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        점수가 높은 순으로 정렬한 후보 목록. 겹치는 부분이 없으면 빈 목록.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">max_candidates</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[]</span>
+
+    <span class="n">bodies</span><span class="p">,</span> <span class="n">inks</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">image</span> <span class="ow">in</span> <span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">lower</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">image</span><span class="o">.</span><span class="n">width</span> <span class="o">&gt;</span> <span class="n">_COMPARE_WIDTH</span><span class="p">:</span>
+            <span class="n">image</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">resize</span><span class="p">((</span><span class="n">_COMPARE_WIDTH</span><span class="p">,</span> <span class="n">image</span><span class="o">.</span><span class="n">height</span><span class="p">),</span> <span class="n">Image</span><span class="o">.</span><span class="n">Resampling</span><span class="o">.</span><span class="n">BOX</span><span class="p">)</span>
+        <span class="n">gray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"L"</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+        <span class="n">body</span> <span class="o">=</span> <span class="n">gray</span><span class="p">[</span><span class="n">fixed</span><span class="o">.</span><span class="n">top</span> <span class="p">:</span> <span class="n">gray</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">fixed</span><span class="o">.</span><span class="n">bottom</span><span class="p">]</span>
+        <span class="n">bodies</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">body</span><span class="p">)</span>
+        <span class="c1"># 행의 배경은 겹침 높이와 상관없으므로, 배경과 다른 픽셀의 위치를 한 번만 계산해 둡니다.</span>
+        <span class="n">inks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">body</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span> <span class="o">&gt;</span> <span class="n">_INK_THRESHOLD</span><span class="p">)</span>
+    <span class="n">upper_body</span><span class="p">,</span> <span class="n">lower_body</span> <span class="o">=</span> <span class="n">bodies</span>
+    <span class="n">upper_ink</span><span class="p">,</span> <span class="n">lower_ink</span> <span class="o">=</span> <span class="n">inks</span>
+
+    <span class="c1"># 겹침 높이 h마다 앞 본문의 마지막 h행과 뒤 본문의 첫 h행을 비교합니다.</span>
+    <span class="n">scores</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">height</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">_MIN_OVERLAP_HEIGHT</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">upper_body</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">lower_body</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="n">_row_similarity</span><span class="p">(</span>
+            <span class="n">upper_body</span><span class="p">[</span><span class="o">-</span><span class="n">height</span><span class="p">:],</span> <span class="n">lower_body</span><span class="p">[:</span><span class="n">height</span><span class="p">],</span> <span class="n">upper_ink</span><span class="p">[</span><span class="o">-</span><span class="n">height</span><span class="p">:],</span> <span class="n">lower_ink</span><span class="p">[:</span><span class="n">height</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">score</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">scores</span><span class="p">[</span><span class="n">height</span><span class="p">]</span> <span class="o">=</span> <span class="n">score</span>
+
+    <span class="c1"># 점수가 같은 높이가 이어지면 그중 가장 낮은 높이 하나만 남깁니다.</span>
+    <span class="n">peaks</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">OverlapCandidate</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="n">h</span><span class="p">,</span> <span class="n">score</span><span class="o">=</span><span class="n">s</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">h</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">scores</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">s</span> <span class="o">&gt;=</span> <span class="n">_MIN_CANDIDATE_SCORE</span> <span class="ow">and</span> <span class="n">s</span> <span class="o">&gt;</span> <span class="n">scores</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">h</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">)</span> <span class="ow">and</span> <span class="n">s</span> <span class="o">&gt;=</span> <span class="n">scores</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">h</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="n">peaks</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="n">c</span><span class="o">.</span><span class="n">score</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">height</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">peaks</span><span class="p">[:</span><span class="n">max_candidates</span><span class="p">]</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="5">5. 이미지 합성</h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="ttak_pul.stitch"></a>
+    <div class="doc doc-contents first">
+
+        <p>이미지 합성: 겹치는 높이를 반영해 스크린샷을 긴 이미지 한 장으로 합칩니다.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="ttak_pul.stitch.stitch_images" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">stitch_images</span><span class="p">(</span><span class="n">images</span><span class="p">,</span> <span class="n">heights</span><span class="p">,</span> <span class="n">fixed</span><span class="o">=</span><span class="n">FixedRegions</span><span class="p">())</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>겹치는 높이를 반영해 스크린샷을 긴 이미지 한 장으로 합칩니다.</p>
+<p>각 이미지의 본문을 순서대로 이어 붙이고, 겹치는 부분은 한 번만 남깁니다.
+상단 고정 영역은 첫 이미지의 것을, 하단 고정 영역은 마지막 이미지의 것을 한 번씩만 남깁니다.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>images</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="PIL.Image.Image">Image</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>위에서 아래로 찍은 순서대로 정렬한 이미지. 2장 이상이고 너비가 모두 같습니다.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>heights</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="int">int</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>이웃한 이미지 쌍마다 겹치는 본문 높이(px). <code>heights[i]</code>는 <code>images[i]</code>와
+<code>images[i + 1]</code> 사이의 값이며, 길이는 <code>len(images) - 1</code>입니다.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>fixed</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="FixedRegions
+
+
+  
+      dataclass
+   (ttak_pul.regions.FixedRegions)" href="#ttak_pul.regions.FixedRegions">FixedRegions</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>detect_fixed_regions()</code>가 찾은 고정 영역. 없으면 기본값을 씁니다.</p>
+              </div>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="FixedRegions
+
+
+  
+      dataclass
+   (ttak_pul.regions.FixedRegions)" href="#ttak_pul.regions.FixedRegions">FixedRegions</a>()</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="PIL.Image.Image">Image</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>원본 너비와 색을 유지한 긴 이미지. 입력 모드와 관계없이 색과 투명도를 보존하도록</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="PIL.Image.Image">Image</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>RGBA</code> 모드로 돌려줍니다.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>이미지가 2장보다 적거나, <code>heights</code>의 길이가 맞지 않거나, 겹침 높이가
+음수이거나 인접 이미지의 본문 높이보다 큰 경우.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/ttak_pul/stitch.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">stitch_images</span><span class="p">(</span>
+    <span class="n">images</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Image</span><span class="o">.</span><span class="n">Image</span><span class="p">],</span> <span class="n">heights</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">fixed</span><span class="p">:</span> <span class="n">FixedRegions</span> <span class="o">=</span> <span class="n">FixedRegions</span><span class="p">()</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Image</span><span class="o">.</span><span class="n">Image</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""겹치는 높이를 반영해 스크린샷을 긴 이미지 한 장으로 합칩니다.</span>
+
+<span class="sd">    각 이미지의 본문을 순서대로 이어 붙이고, 겹치는 부분은 한 번만 남깁니다.</span>
+<span class="sd">    상단 고정 영역은 첫 이미지의 것을, 하단 고정 영역은 마지막 이미지의 것을 한 번씩만 남깁니다.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        images: 위에서 아래로 찍은 순서대로 정렬한 이미지. 2장 이상이고 너비가 모두 같습니다.</span>
+<span class="sd">        heights: 이웃한 이미지 쌍마다 겹치는 본문 높이(px). `heights[i]`는 `images[i]`와</span>
+<span class="sd">            `images[i + 1]` 사이의 값이며, 길이는 `len(images) - 1`입니다.</span>
+<span class="sd">        fixed: `detect_fixed_regions()`가 찾은 고정 영역. 없으면 기본값을 씁니다.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        원본 너비와 색을 유지한 긴 이미지. 입력 모드와 관계없이 색과 투명도를 보존하도록</span>
+<span class="sd">        `RGBA` 모드로 돌려줍니다.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: 이미지가 2장보다 적거나, `heights`의 길이가 맞지 않거나, 겹침 높이가</span>
+<span class="sd">            음수이거나 인접 이미지의 본문 높이보다 큰 경우.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">images</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"이미지가 2장 이상이어야 합니다."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">heights</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">images</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"겹침 높이의 개수는 이미지 개수보다 하나 적어야 합니다."</span><span class="p">)</span>
+
+    <span class="n">width</span> <span class="o">=</span> <span class="n">images</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">width</span>
+    <span class="n">body_heights</span> <span class="o">=</span> <span class="p">[</span><span class="n">image</span><span class="o">.</span><span class="n">height</span> <span class="o">-</span> <span class="n">fixed</span><span class="o">.</span><span class="n">top</span> <span class="o">-</span> <span class="n">fixed</span><span class="o">.</span><span class="n">bottom</span> <span class="k">for</span> <span class="n">image</span> <span class="ow">in</span> <span class="n">images</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">height</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">height</span> <span class="ow">in</span> <span class="n">body_heights</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"고정 영역 높이가 이미지 높이보다 큽니다."</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">overlap</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">heights</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">overlap</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">overlap</span> <span class="o">&gt;</span> <span class="nb">min</span><span class="p">(</span><span class="n">body_heights</span><span class="p">[</span><span class="n">index</span><span class="p">],</span> <span class="n">body_heights</span><span class="p">[</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">번 이미지 쌍의 겹침 높이가 본문 범위를 벗어났습니다."</span><span class="p">)</span>
+
+    <span class="c1"># 팔레트(P) 모드나 서로 다른 모드가 섞여도 색과 투명도가 유지되도록 RGBA로 맞춥니다.</span>
+    <span class="n">images</span> <span class="o">=</span> <span class="p">[</span><span class="n">image</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"RGBA"</span><span class="p">)</span> <span class="k">for</span> <span class="n">image</span> <span class="ow">in</span> <span class="n">images</span><span class="p">]</span>
+    <span class="n">result_height</span> <span class="o">=</span> <span class="n">fixed</span><span class="o">.</span><span class="n">top</span> <span class="o">+</span> <span class="nb">sum</span><span class="p">(</span><span class="n">body_heights</span><span class="p">)</span> <span class="o">-</span> <span class="nb">sum</span><span class="p">(</span><span class="n">heights</span><span class="p">)</span> <span class="o">+</span> <span class="n">fixed</span><span class="o">.</span><span class="n">bottom</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">"RGBA"</span><span class="p">,</span> <span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">result_height</span><span class="p">))</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">if</span> <span class="n">fixed</span><span class="o">.</span><span class="n">top</span><span class="p">:</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">paste</span><span class="p">(</span><span class="n">images</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">crop</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">fixed</span><span class="o">.</span><span class="n">top</span><span class="p">)),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="p">))</span>
+        <span class="n">y</span> <span class="o">+=</span> <span class="n">fixed</span><span class="o">.</span><span class="n">top</span>
+
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">image</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">images</span><span class="p">):</span>
+        <span class="n">overlap</span> <span class="o">=</span> <span class="n">heights</span><span class="p">[</span><span class="n">index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">index</span> <span class="k">else</span> <span class="mi">0</span>
+        <span class="n">body</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">crop</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="n">fixed</span><span class="o">.</span><span class="n">top</span> <span class="o">+</span> <span class="n">overlap</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">image</span><span class="o">.</span><span class="n">height</span> <span class="o">-</span> <span class="n">fixed</span><span class="o">.</span><span class="n">bottom</span><span class="p">))</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">paste</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="p">))</span>
+        <span class="n">y</span> <span class="o">+=</span> <span class="n">body</span><span class="o">.</span><span class="n">height</span>
+
+    <span class="k">if</span> <span class="n">fixed</span><span class="o">.</span><span class="n">bottom</span><span class="p">:</span>
+        <span class="n">last</span> <span class="o">=</span> <span class="n">images</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">paste</span><span class="p">(</span><span class="n">last</span><span class="o">.</span><span class="n">crop</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="n">last</span><span class="o">.</span><span class="n">height</span> <span class="o">-</span> <span class="n">fixed</span><span class="o">.</span><span class="n">bottom</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">last</span><span class="o">.</span><span class="n">height</span><span class="p">)),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">result</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
